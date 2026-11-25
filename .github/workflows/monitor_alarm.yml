@@ -12,10 +12,10 @@ jobs:
 
     steps:
       - name: 拉取代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 设置Python环境
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -27,4 +27,4 @@ jobs:
       - name: 运行综合监控报警
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: python alarm_monitor.py
+        run: python total_alarm.py
