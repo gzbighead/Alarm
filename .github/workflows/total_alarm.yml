@@ -2,7 +2,7 @@ name: 综合监控报警
 
 on:
   repository_dispatch:
-    types: [market-alarm]
+    types: [total-alarm]
   workflow_dispatch: {}
 
 jobs:
