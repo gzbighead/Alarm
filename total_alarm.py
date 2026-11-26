@@ -69,8 +69,8 @@ MAX_RETRIES  = 1
 RETRY_SLEEP  = 1.5
 
 RESEND_API_URL = "https://api.resend.com/emails"
-EMAIL_TO   = ["garyfocus@hotmail.com"]
-EMAIL_FROM = "市场监控报警 <messenger@ceic.ca>"
+EMAIL_TO   = ["gary@topqq.net"]
+EMAIL_FROM = "大市监控 <messenger@ceic.ca>"
 
 GROUP_ORDER = ["VIX期限结构", "超卖", "超卖反弹", "Supertrend", "启动"]
 TONE_COLOR  = {"buy": "#1a9e5c", "sell": "#c0392b", "warn": "#e67e22"}
@@ -260,7 +260,7 @@ def build_html(alerts: list, errors: list, date_str: str) -> str:
     <body>
         <div class="container">
             <div class="header">
-                <h2>市场综合报警</h2>
+                <h2>大市报警</h2>
                 <p>数据日期 {escape(date_str)}　|　共 {len(alerts)} 项触发</p>
             </div>
             <div class="body">
@@ -280,7 +280,7 @@ def build_html(alerts: list, errors: list, date_str: str) -> str:
 def make_subject(alerts: list, date_str: str) -> str:
     labels = [a.label for a in alerts]
     head = "、".join(labels[:3]) + (f" 等{len(labels)}项" if len(labels) > 3 else "")
-    return f"市场报警 {date_str}　{head}"
+    return f"大市报警 {date_str}　{head}"
 
 
 def send_email(html: str, subject: str) -> bool:
