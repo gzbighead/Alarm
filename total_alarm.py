@@ -55,7 +55,7 @@ SYMBOLS = [
 ENABLE = {
     "vix":        True,   # VIX > VIX3M 倒挂
     "oversold":   True,   # D1 < 30（超卖状态，每天都报，附连续天数）
-    "gbuy":       True,   # 超卖反弹 GBUY（事件，只在触发当天报）
+    "gbuy":       False,   # 超卖反弹 GBUY（事件，只在触发当天报）
     "supertrend": True,   # Supertrend 买入/卖出翻转（事件）
     "gdk":        True,   # GDK 启动（事件）
 }
