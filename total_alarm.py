@@ -311,9 +311,9 @@ def main() -> int:
         datetime.datetime.now(ZoneInfo("America/Vancouver")).strftime("%Y-%m-%d")
     logger.info(f"检查完成: 触发 {len(alerts)} 项, 数据获取失败 {len(errors)} 项")
 
-    if not alerts:
-        logger.info("没有触发任何信号，不发送邮件")
-        return 1 if errors else 0
+#    if not alerts:
+#        logger.info("没有触发任何信号，不发送邮件")
+#        return 1 if errors else 0
 
     ok = send_email(build_html(alerts, errors, date_str), make_subject(alerts, date_str))
     return 0 if (ok and not errors) else 1
